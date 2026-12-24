@@ -1,7 +1,7 @@
-// Gera o site: lê conteudo/*.md e escreve os .html na raiz e o índice da busca.
+// Gera o site: lê conteudo/*.md e escreve os .html na raiz, o índice da busca e um .json por tutorial (site/tutorial).
 // Uso: node gerar.mjs          gera tudo
 //      node gerar.mjs --ver    gera e abre em http://localhost:4000
-import { readFileSync, writeFileSync, readdirSync, existsSync, rmSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { dirname, join, extname, normalize, sep } from 'node:path';
@@ -171,6 +171,13 @@ function gerar() {
 
   for (const f of readdirSync(RAIZ)) if (f.endsWith('.html') && !saida.has(f) && readFileSync(join(RAIZ, f), 'utf8').includes(MARCA)) rmSync(join(RAIZ, f));
   for (const [nome, html] of saida) writeFileSync(join(RAIZ, nome), html);
+
+  // Um arquivo por tutorial, para o botão Tutorial do GameCP. Os textos vão como em conteudo/, com link no formato [texto](pagina.html).
+  const pasta = join(RAIZ, 'site/tutorial');
+  mkdirSync(pasta, { recursive: true });
+  for (const f of readdirSync(pasta)) if (f.endsWith('.json') && !todos.some((t) => `${t.slug}.json` === f)) rmSync(join(pasta, f));
+  for (const { slug, titulo, frase, passos, duvidas, video, capa } of todos) writeFileSync(join(pasta, `${slug}.json`), JSON.stringify({ titulo, frase, passos, duvidas, video, capa }));
+
   const mapa = ['', ...grupos.flatMap(([, l]) => l).map((t) => `${t.slug}.html`)];
   writeFileSync(join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${mapa.map((u) => `<url><loc>${SITE}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log(`${todos.length} tutoriais, ${todos.flatMap((t) => t.antigos).length} endereços antigos, ${todos.filter((t) => t.video).length} com vídeo.`);
