@@ -49,7 +49,7 @@ Cuidado com o botão Excluir desta lista: ele apaga o registro da compra.
 ## Dúvidas comuns
 
 ### Posso excluir um pacote que já vendi?
-Não exclua enquanto houver compra sem resgate, porque o jogador deixa de conseguir resgatar. Para parar de vender, clique em Desativar.
+Só depois que todos resgatarem. Enquanto houver compra sem resgate, o painel não deixa excluir. Para parar de vender, clique em Desativar: quem já comprou continua podendo resgatar.
 
 ### E se o jogador ainda não tem personagem?
 O pacote continua guardado na conta. Ele cria o personagem no jogo e resgata depois.

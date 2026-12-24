@@ -29,9 +29,9 @@ Em Cooldown, coloque um número maior que zero e escolha a Unidade: Segundos, Mi
 Em Modo Level, Auto (do item) usa o nível pedido pelos itens do prêmio. Manual deixa você informar o mínimo e o máximo.
 
 ### Coloque os prêmios
-No quadro Itens Requisito, clique em Adicionar Item Requisito e preencha Código Item, Talics, Qtd e Tempo. A missão precisa de pelo menos um item.
+No quadro Itens de Recompensa, clique em Adicionar Item de Recompensa e preencha Código Item, Talics, Qtd e Tempo. A missão precisa de pelo menos um item.
 
-Apesar do nome do quadro, esses itens são o que o jogador recebe ao resgatar.
+Esses itens são o que o jogador recebe ao resgatar.
 
 ### Salve a missão
 Clique em Salvar Quest.
