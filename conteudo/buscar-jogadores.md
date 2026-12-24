@@ -2,10 +2,12 @@
 titulo: Buscar jogadores
 grupo: Contas e segurança
 ordem: 3
-resumo: Ache uma conta ou um personagem
-frase: Pesquise pelo login ou pelo personagem. Na ficha da conta você troca a senha, bane ou desbane.
-busca: senha trocar resetar ban banir desbanir punir login serial char procurar usuario
+resumo: Ache um jogador, veja tudo e corrija
+frase: Ache um jogador pelo que você souber dele. Na ficha você vê a conta e o personagem, edita itens, troca a senha e bane.
+busca: senha trocar resetar ban banir desbanir punir login serial char procurar usuario ip hwid item talic mochila bau editar inventario restaurar excluido habilidade gm
 antigos: admin-buscar
+video: site/video/buscar-jogadores.mp4
+capa: site/video/buscar-jogadores.jpg
 ---
 
 ## Passos
@@ -13,46 +15,68 @@ antigos: admin-buscar
 ### Abra a busca
 No menu do painel, abra Jogadores e clique em Buscar.
 
-Se não aparecer no menu, o módulo está desligado ou sua conta não tem permissão.
+Se não aparecer no menu, a busca está desligada ou sua conta não tem permissão.
 
-### Pesquise a conta ou o personagem
-Escolha Conta ou Personagem, escreva no campo ao lado e clique em Buscar. Na conta, use o login completo. No personagem, use o nome completo ou o serial.
+### Ache o jogador
+Digite o que souber: login, nome do personagem, serial ou IP. Pode ser só um pedaço do nome. A lista aparece sozinha.
 
-### Ou escolha na lista
-Abaixo da busca ficam as abas Logins, Personagens, Banidos e Excluídos. Clique em uma linha de Logins ou Personagens para abrir a ficha.
+Se a sua proteção registra o HWID, que identifica o computador, ele também funciona.
 
-Na aba Excluídos, o botão Restaurar traz o personagem de volta.
+Na busca por IP, o painel mostra quantas contas usam ele e avisa se alguma está banida.
 
-### Confira a ficha da conta
-A ficha mostra os dados da conta, o Cash, o Premium e os personagens. Em cada personagem há os botões Ver Equips, Editar, Skills/PT e Fix.
+### Use os filtros
+Os números no topo são botões: contas, personagens, online, banidas e excluídos. Clique em um e a lista muda.
 
-No Premium, os botões +1d, +7d, +15d e +30d somam dias.
+Em Excluídos, o botão Restaurar traz o personagem de volta.
 
-### Troque a senha
-Clique em Alterar Senha, preencha Nova Senha e Confirmar Senha e clique no botão Alterar Senha.
+O quadro Precisa de atenção mostra personagem sem conta, conta no mesmo IP de um banido e banimento que acaba hoje.
 
-A senha tem de 8 a 12 caracteres, com maiúscula, minúscula e número. A janela mostra o que ainda falta.
+### Abra a ficha
+Clique no login ou no personagem. Em cima ficam os dados da conta: email, IP, Cash e Premium. Embaixo fica o personagem.
 
-### Banir uma conta
-Clique em Banir e escolha Permanente ou Temporário. No temporário, informe a quantidade e se são horas, dias, semanas ou meses.
+Clique no IP para ver as outras contas que usam ele. Se a conta tiver mais de um personagem, escolha qual quer ver.
 
-Escreva o Motivo do Banimento e clique em Confirmar Banimento.
+### Veja os itens
+Em Itens aparece o que o personagem está usando e, do lado, a mochila. Os botões trocam para o baú e para o baú estendido.
 
-### Banir as contas ligadas
-Na mesma janela, a opção Banir por IP ou Banir por HWID procura contas associadas. Marque só as que você quer banir junto.
+Também dá para ver tudo em lista.
 
-Confira a lista com calma, porque pessoas diferentes podem usar a mesma internet.
+### Edite um item
+Antes, peça para o jogador sair do jogo. Se for mexer no baú, ninguém da conta pode estar jogando.
 
-### Desbanir
-Abra a conta e clique em Desbanir, ou use o botão Desbanir na aba Banidos. Escreva o Motivo do Desbanimento e clique em Confirmar Desbanimento.
+Clique no item. Para trocar por outro, digite o nome ou o código em Trocar por e escolha na lista.
+
+Nas talics, escolha uma e clique no + para adicionar. O - tira um slot. Para trocar só uma, clique nela e depois na nova. Repetir em todos coloca a mesma em todos os slots.
+
+### Salve tudo de uma vez
+O item alterado fica com um pontinho amarelo. Mude quantos quiser, na mochila e no baú, e clique em Salvar tudo. Descartar desfaz as mudanças.
+
+Se um item não puder ser salvo, nada é gravado e o painel mostra qual foi.
+
+O botão Excluir item é diferente: depois que você confirma, o item some na hora e não volta.
+
+### Mude dados e habilidades
+Em Dados você muda nome, raça, classe, nível e moedas. Escreva o motivo e clique em Salvar alterações.
+
+Em Habilidades, o botão Aplicar GM coloca os valores máximos de GM. Não dá para desfazer.
+
+### Banir ou desbanir
+Clique em Banir conta e escolha Permanente ou Temporário. No temporário, diga por quanto tempo.
+
+Para banir junto outras contas dele, marque a opção e escolha quais. Confira com calma, porque pessoas diferentes podem usar a mesma internet.
+
+Escreva o motivo e confirme. Para liberar depois, clique em Desbanir no mesmo lugar.
+
+### Use no celular
+É a mesma página. Quando você toca em um item, o editor sobe de baixo.
 
 ## Dúvidas comuns
 
-### Não acho a conta. O que pode ser?
-A busca pede o login inteiro. Se você lembra só um pedaço, use o filtro da aba Logins.
+### Como troco a senha do jogador?
+Abra a ficha e clique em Alterar senha. A senha tem de 8 a 12 caracteres, com maiúscula, minúscula e número. A janela mostra o que ainda falta.
 
-### Não sei o login, só o nome do personagem.
-Escolha Personagem, busque pelo nome e clique em Ver Conta.
+### O personagem não consegue entrar no jogo. O que faço?
+Abra a ficha e clique em Destravar. Isso tira dados presos que impedem a entrada. Não dá para desfazer.
 
-### Por que um botão dá aviso de falta de permissão?
-Ver, editar e banir contas dependem das permissões do seu usuário de administrador. Peça a liberação a quem cuida dos [Administradores](administradores.html).
+### Por que um botão não aparece?
+Ver, editar e banir dependem das permissões do seu usuário de administrador. Peça a liberação a quem cuida dos [Administradores](administradores.html).
