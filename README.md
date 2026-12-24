@@ -1,111 +1,61 @@
-# GameCP Docs
+# Tutoriais do GameCP
 
-Documentacao oficial do **GameCP** — painel de controle para servidores de RF Online integrado ao WordPress/WooCommerce.
+Site público de tutoriais do **GameCP**, o painel da DevsBR para servidores de RF Online.
 
-Site: [devsbr-org.github.io](https://devsbr-org.github.io)
+Endereço: [devsbr-org.github.io](https://devsbr-org.github.io)
 
----
+## Como funciona
 
-## Sobre
+- `conteudo/`: um arquivo de texto por tutorial.
+- `gerar.mjs`: lê os textos e escreve as páginas `.html` da raiz, o índice da busca e o mapa do site.
+- `site/`: visual, busca, fonte e imagens.
 
-Este repositorio contem a documentacao completa do GameCP v1.7.0, cobrindo todos os modulos do jogador e do painel administrativo. O site e gerado com **Jekyll** e hospedado no **GitHub Pages**.
+As páginas `.html` são geradas. Para mudar um texto, edite o arquivo em `conteudo/` e gere de novo.
 
----
+## Ver no computador
 
-## Estrutura
-
-```
-├── _config.yml              # Configuracao do Jekyll
-├── _layouts/
-│   ├── default.html         # Layout principal com sidebar
-│   └── portal.html          # Landing page
-├── style/
-│   └── LOGO2.png            # Logo DevsBR
-├── docs.md                  # Pagina inicial da documentacao
-├── index.md                 # Portal de entrada
-└── *.md                     # Paginas de documentacao (36+)
-```
-
----
-
-## Modulos Documentados
-
-### Primeiros Passos
-- Visao Geral do GameCP
-- Instalacao e Ativacao
-
-### Seguranca
-- Autenticacao 2FA
-- Verificacao de Email
-
-### Modulos do Jogador
-- Inventario
-- GameCP Coins
-- Carteira (Wallet)
-- Loja e Checkout
-- Leilao
-- Venda de Personagens
-- Guild (Recompensas)
-- Quests
-- Battle Pass
-- Spin Wheel
-- Redeem
-- New Player
-
-### Painel Admin
-- Dashboard
-- Buscar Jogadores
-- Enviar Itens
-- Race Transfer
-- Conselho (Patriarch System)
-- Configuracoes
-- Registro
-
-### Economia (Admin)
-- Cash e Premium (interface unificada)
-- Wallet
-- GameCP Coins
-- AutoCash
-- Mapas (AutoCash)
-
-### Loja (WooCommerce)
-- Produtos
-- Novo Produto (Redeem Variavel)
-- Pedidos
-- Cupons
-- Categorias
-- Marcas
-- Atributos
-
-### Ferramentas Admin
-- Historico de Logs
-- Pesquisar Itens
-- JSON Generator
-- Sprite Sheet
-
----
-
-## Tecnologias
-
-- **Jekyll** com tema Cayman (remote theme)
-- **GitHub Pages** para hospedagem
-- **Markdown** (kramdown/GFM) para conteudo
-- **CSS** customizado com tema dark
-
----
-
-## Desenvolvimento Local
+Só precisa do [Node.js](https://nodejs.org). Na pasta do projeto:
 
 ```bash
-gem install bundler
-bundle install
-bundle exec jekyll serve
+node gerar.mjs --ver
 ```
 
-Acesse `http://localhost:4000` no navegador.
+Abra `http://localhost:4000`.
 
+## Criar ou mudar um tutorial
+
+```
+---
+titulo: Pack Guild
+grupo: Recompensas
+ordem: 1
+resumo: Dê um pacote para uma guild inteira
+frase: Texto que aparece embaixo do título.
+busca: presente kit guilda
+antigos: endereco-antigo
+video: site/video/pack-guild.mp4
+capa: site/video/pack-guild.webp
 ---
 
-## Licenca
+## Passos
 
-Uso interno DevsBR. Todos os direitos reservados.
+### Título do passo
+Onde clicar.
+
+Um detalhe útil.
+
+## Dúvidas comuns
+
+### Pergunta?
+Resposta.
+```
+
+- `busca`: palavras que a pessoa digitaria e que não estão no texto.
+- `antigos`, `video` e `capa` são opcionais. O vídeo é horizontal (16:9). Cada endereço antigo leva para o tutorial.
+- O gerador para com um aviso se faltar algum campo, arquivo de vídeo ou se um link estiver quebrado.
+
+## Publicar
+
+O GitHub Pages publica os arquivos da `main` como estão. Gere as páginas antes do commit.
+
+Fonte: [Onest](https://github.com/googlefonts/onest), licença SIL Open Font (`site/fonte/OFL.txt`).
