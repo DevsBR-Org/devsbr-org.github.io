@@ -5,6 +5,8 @@ ordem: 1
 resumo: Dê um pacote para uma guild inteira
 frase: Dê um pacote de itens para uma guild inteira. Você monta uma vez e cada membro resgata o seu.
 busca: talic guilda presente kit clan
+video: site/video/pack-guild.mp4
+capa: site/video/pack-guild.jpg
 ---
 
 ## Passos
