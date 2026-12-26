@@ -36,7 +36,7 @@ O inventário fica bloqueado enquanto o personagem está no jogo. A tela avisa C
 ## Dúvidas comuns
 
 ### O jogador diz que o inventário não abre. Por quê?
-Na maioria das vezes ele ainda está no jogo. Peça para sair e aguardar a liberação.
+Na maioria das vezes ele ainda está no jogo. Peça para sair e esperar cerca de 1 minuto. Em alguns casos, a [espera](devsbr-sync.html) é de até 12 minutos.
 
 ### Onde envio um item novo?
 Essa tela mostra o que o personagem já tem. Para mandar um item, use [Enviar itens](enviar-itens.html).

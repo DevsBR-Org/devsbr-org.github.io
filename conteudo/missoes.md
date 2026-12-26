@@ -41,7 +41,9 @@ Ela passa a aparecer na Lista de Quests e, se estiver ativa, na tela do jogador.
 ### O jogador resgata
 Ele abre Quests, escolhe o personagem e clica em Resgatar Quest.
 
-Para resgatar, ele precisa estar desconectado do jogo. Durante a espera, o botão mostra o tempo que falta.
+Para resgatar, ele precisa estar desconectado do jogo. A conta libera cerca de 1 minuto depois da saída e, em alguns casos, em até 12 minutos.
+
+Se a missão tiver Cooldown, o botão mostra o tempo que falta para resgatar de novo.
 
 ## Dúvidas comuns
 

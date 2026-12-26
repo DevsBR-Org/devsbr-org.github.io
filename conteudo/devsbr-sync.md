@@ -4,7 +4,7 @@ grupo: Primeiros passos
 ordem: 3
 resumo: Ligue o painel ao servidor do jogo
 frase: O DevsBR Sync é o programa que fica junto do servidor do jogo e liga ele ao seu GameCP.
-busca: sincronizar programa conectar banco sql conexao firewall porta serial licenca nao entrega item offline desligado
+busca: sincronizar programa conectar banco sql conexao firewall porta serial licenca nao entrega item offline desligado versao espera minutos sair do jogo liberar conta
 ---
 
 ## Passos
@@ -46,6 +46,11 @@ Só o Admin vê essa tela.
 
 ### Posso fechar o programa?
 Pode fechar a janela: ele continua funcionando perto do relógio do Windows. O que não pode é parar o servidor ou desligar o computador.
+
+### Quanto tempo a conta leva para liberar depois que o jogador sai do jogo?
+Cerca de 1 minuto, com o DevsBR Sync ligado e na versão 2.0.37 ou mais nova. Se o painel não conseguir confirmar a saída, a espera é de até 12 minutos.
+
+Para ver a versão, abra Configurações no painel, clique em DevsBR Sync e olhe o campo Versão.
 
 ### Troquei de computador. E agora?
 Instale o programa no novo e conecte com o mesmo endereço. A troca de máquina é liberada pela DevsBR, então envie o código que aparecer.

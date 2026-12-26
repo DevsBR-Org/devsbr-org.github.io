@@ -23,7 +23,7 @@ Os itens começam bloqueados. Para liberar muitos de uma vez, filtre a lista e u
 ### O jogador anuncia o item
 No painel do jogador, ele clica em Personagens e depois em Inventario. No item desejado, clica em Registrar no Marketplace, informa o preço e clica em Registrar.
 
-A conta precisa estar fora do jogo. Em item empilhável, o jogador escolhe a quantidade.
+A conta precisa estar fora do jogo. Ela libera cerca de 1 minuto depois da saída e, em alguns casos, em até 12 minutos. Em item empilhável, o jogador escolhe a quantidade.
 
 ### O comprador escolhe o item
 Ele abre Marketplace e clica em Itens. Pode buscar pelo nome, filtrar e escolher uma oferta.

@@ -20,7 +20,7 @@ Se não aparecer no menu, o módulo está desligado ou sua conta não tem permis
 ### Escolha o personagem
 Digite o nome, ou parte dele, e clique em Buscar. Se aparecer mais de um, clique no certo.
 
-Ele precisa estar fora do jogo. Se estiver online, a transferência fica travada: peça para ele sair e o botão libera sozinho.
+Ele precisa estar fora do jogo. Se estiver online, a transferência fica travada. Peça para ele sair: cerca de 1 minuto depois, o botão libera sozinho.
 
 ### Escolha a nova raça
 Clique na nova raça e na nova classe. Em Tipo de armadura, o padrão da classe já vem marcado. Se quiser, escolha outro.
@@ -66,7 +66,11 @@ O jogador passa a usar o menu Race Transfer e paga pela troca. Se esse quadro n�
 ## Dúvidas comuns
 
 ### O jogador já saiu e continua travado. E agora?
-O servidor leva alguns minutos para liberar a conta. O painel mostra quanto falta e libera o botão sozinho.
+Espere cerca de 1 minuto sem entrar de novo, nem com outro personagem da mesma conta. Se alguém entrar, a contagem recomeça.
+
+O tempo na tela pode começar maior e cair quando o painel confirma a saída. Se não der para confirmar, a espera é de até 12 minutos. Ela protege os itens do jogador.
+
+Para liberar mais rápido, o [DevsBR Sync](devsbr-sync.html) precisa estar ligado, na versão 2.0.37 ou mais nova.
 
 ### O painel diz que o personagem já é desta raça e desta classe. E agora?
 Não há o que transferir. Escolha outra raça ou outra classe.
