@@ -22,6 +22,8 @@ Pacote é uma lista de itens que você monta uma vez e usa sempre. Clique em Cri
 
 Em Item, digite o código ou o nome e escolha na lista. Nas talics, escolha uma embaixo e clique no + para adicionar. O - tira a última. Só aparecem as que servem na peça.
 
+Quer mudar todas de uma vez? Clique na talic nova embaixo e depois em Trocar todas. A quantidade continua a mesma.
+
 Em Qtd, coloque de 1 a 255. Em Tempo, coloque o número e escolha do lado: dias, horas ou segundos. Se deixar 0, vale o tempo normal do item.
 
 Para pôr outro item, clique em Adicionar item. No fim, clique em Salvar pacote.
