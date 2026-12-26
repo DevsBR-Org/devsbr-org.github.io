@@ -1,0 +1,418 @@
+# Segurança: varre segredo vazado e dependência vulnerável. REPROVA quando acha.
+# Roda em push (qualquer branch e qualquer tag), em PR para a main, toda semana, sob demanda
+# (Actions > Security > Run workflow) e quando outro workflow o chama.
+#
+# Publicação automática (deploy.yml): o deploy CHAMA este arquivo e só publica se passar. O push
+# continua valendo aqui de propósito: deploy manual, por tag ou com filtro de caminhos deixaria
+# push sem varredura. Rodar duas vezes no mesmo push é aceito; é mais barato que um buraco.
+#
+# Exceção por falso positivo ou falha sem correção disponível: NUNCA desligue a checagem.
+# Os únicos atalhos aceitos são estes arquivos versionados, com motivo e prazo (a exceção vence
+# e a checagem volta). Qualquer outro atalho reprova:
+#   - proibido: comentário "gitleaks:allow", .gitleaks.toml, .trivyignore, trivy.yaml
+#   - segredo:      .gitleaksignore    (uma "impressão digital" por linha)
+#   - dependência:  .trivyignore.yaml  (campos id, statement e expired_at em CADA item)
+#
+# Exemplo de .gitleaksignore. CADA entrada tem o seu próprio comentário logo acima, com
+# "motivo:" e "ate: AAAA-MM-DD"; um comentário não vale para a entrada seguinte:
+#   # motivo: chave de exemplo da documentação, não é real. ate: 2027-03-31
+#   caminho/do/arquivo:regra:linha
+#   # motivo: outro exemplo falso. ate: 2027-03-31
+#   OUTRO/arquivo:regra:linha
+# (sem o hash do commit na frente, vale em qualquer histórico; com ele, só naquele commit.
+#  A impressão digital aparece no log da falha, sem o segredo.)
+#
+# Exemplo de .trivyignore.yaml (uma linha só em cada campo, sem chaves {} nem blocos >):
+#   vulnerabilities:
+#     - id: CVE-AAAA-NNNN
+#       statement: "motivo: sem correção publicada; só alcançável por X"
+#       expired_at: 2027-03-31
+
+name: Security
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 0 * * 0'  # semanal
+  workflow_dispatch:
+  workflow_call:
+
+# Permissão mínima: só ler o código. Este workflow não usa nenhum segredo.
+permissions:
+  contents: read
+
+env:
+  # Ferramentas baixadas direto da página de releases e conferidas por SHA-256 (publicado
+  # junto da versão). Para atualizar: troque a versão e o hash dos dois lados.
+  # Nomes sem o prefixo GITLEAKS_/TRIVY_ de propósito: essas variáveis configurariam a ferramenta.
+  VERSAO_GL: '8.30.1'
+  SHA256_GL: '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb'
+  VERSAO_TV: '0.77.0'
+  SHA256_TV: 'c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6'
+
+jobs:
+  secrets:
+    name: Segredos vazados
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      # SHA completo = actions/checkout v7.0.1 (conferido com git ls-remote).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0          # histórico completo: segredo apagado depois continua no histórico
+          persist-credentials: false
+
+      - name: Instalar gitleaks
+        run: |
+          set -euo pipefail
+          curl -fsSL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSAO_GL}/gitleaks_${VERSAO_GL}_linux_x64.tar.gz"
+          echo "${SHA256_GL}  gitleaks.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP/bin" gitleaks
+          rm gitleaks.tar.gz
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      # Config própria do gitleaks (.gitleaks.toml) poderia apagar regras e esconder segredo.
+      - name: Reprovar atalhos não autorizados
+        run: |
+          set -euo pipefail
+          erro=0
+          while IFS= read -r f; do
+            echo "::error file=$f::Config própria do gitleaks não é aceita (poderia desligar regras). Apague e registre a exceção em .gitleaksignore, com motivo e prazo."
+            erro=1
+          done < <(find . -type f \( -name '.gitleaks.toml' -o -name 'gitleaks.toml' -o -name '.gitleaks.yaml' -o -name '.gitleaks.yml' \) \
+            -not -path './.git/*' -not -path '*/node_modules/*' -not -path '*/vendor/*')
+          # Comentário "gitleaks:allow" no código: o gitleaks é chamado com --ignore-gitleaks-allow,
+          # então ele não esconde nada; aqui só avisamos para a pessoa não achar que funcionou.
+          if git grep -qI 'gitleaks:allow' -- . ':(exclude).github/workflows/security.yml' ':(exclude)docs' ':(exclude).claude'; then
+            echo "::warning::Há comentário 'gitleaks:allow' no código: ele é IGNORADO aqui. Se for falso positivo, use .gitleaksignore com motivo e prazo."
+          fi
+          exit $erro
+
+      # Cada exceção em .gitleaksignore precisa de um comentário logo acima, só dela, com
+      #   motivo: ...  e  ate: AAAA-MM-DD   (prazo ainda não vencido).
+      - name: Conferir exceções de segredo (motivo e prazo)
+        run: |
+          set -euo pipefail
+          f=.gitleaksignore
+          if [ ! -f "$f" ]; then echo "Sem $f: nenhuma exceção de segredo."; exit 0; fi
+          # CRLF (Windows): tira o \r antes de ler; senão linha em branco vira "entrada".
+          tr -d '\r' < "$f" > "$RUNNER_TEMP/gitleaksignore.txt"
+          hoje=$(date +%F); erro=0; prev=""
+          while IFS= read -r linha || [ -n "$linha" ]; do
+            linha=$(printf '%s' "$linha" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
+            case "$linha" in
+              '') continue ;;
+              '#'*) prev="$prev $linha"; continue ;;
+            esac
+            if ! printf '%s' "$prev" | grep -qiE 'motivo:'; then
+              echo "::error file=$f::A exceção '${linha%%:*}...' está sem comentário 'motivo:' logo acima (cada entrada tem o seu)."; erro=1
+            fi
+            prazo=$(printf '%s' "$prev" | grep -oE 'ate: ?[0-9]{4}-[0-9]{2}-[0-9]{2}' | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1 || true)
+            if [ -z "$prazo" ]; then
+              echo "::error file=$f::A exceção '${linha%%:*}...' está sem prazo ('ate: AAAA-MM-DD') no comentário acima."; erro=1
+            elif [[ "$prazo" < "$hoje" ]]; then
+              echo "::error file=$f::A exceção '${linha%%:*}...' venceu em $prazo. Corrija o segredo (e troque a chave) ou renove com motivo."; erro=1
+            fi
+            prev=""
+          done < "$RUNNER_TEMP/gitleaksignore.txt"
+          exit $erro
+
+      # --redact: o valor do segredo nunca é impresso no log. Sai com código 1 se achar algo.
+      # --ignore-gitleaks-allow: comentário "gitleaks:allow" não vale como exceção.
+      # As variáveis GITLEAKS_* são apagadas: GITLEAKS_CONFIG* trocariam as regras.
+      - name: Varrer o histórico completo
+        run: |
+          for v in $(compgen -e | grep '^GITLEAKS_' || true); do unset "$v"; done
+          gitleaks git --no-banner --redact --exit-code 1 --ignore-gitleaks-allow --verbose .
+
+  dependencias:
+    name: Dependências vulneráveis
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Config própria do Trivy poderia esconder falhas (ignorar severidade, pastas ou CVEs sem prazo).
+      - name: Reprovar atalhos não autorizados
+        run: |
+          set -euo pipefail
+          erro=0
+          while IFS= read -r f; do
+            echo "::error file=$f::Atalho do Trivy não aceito aqui (esconderia falhas sem prazo). Apague e registre a exceção em .trivyignore.yaml, com statement (motivo) e expired_at (prazo)."
+            erro=1
+          done < <(find . -type f \( -name '.trivyignore' -o -name 'trivy.yaml' -o -name 'trivy.yml' -o -name '.trivy.yaml' -o -name '.trivy.yml' \) \
+            -not -path './.git/*' -not -path '*/node_modules/*' -not -path '*/vendor/*')
+          exit $erro
+
+      # Cada item de .trivyignore.yaml precisa de id, statement (motivo) e expired_at (prazo
+      # ainda não vencido). Só o formato simples do exemplo no topo é aceito: qualquer outra
+      # forma reprova, para nunca passar uma exceção sem prazo por não ter sido lida.
+      - name: Conferir exceções de dependência (motivo e prazo)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, os, re, sys
+
+          arq = '.trivyignore.yaml'
+          if not os.path.isfile(arq):
+              print('Sem %s: nenhuma exceção de dependência.' % arq)
+              sys.exit(0)
+
+          hoje = datetime.date.today()
+          erros = []
+          itens = []
+          atual = None
+          texto = open(arq, encoding='utf-8-sig').read().replace('\r', '')
+          for n, linha in enumerate(texto.split('\n'), 1):
+              s = linha.strip()
+              if not s or s.startswith('#'):
+                  continue
+              m_item = re.match(r'^\s*-\s+([A-Za-z_]+):\s*(.*)$', linha)
+              m_chave = re.match(r'^\s+([A-Za-z_]+):\s*(.*)$', linha)
+              m_secao = re.match(r'^([A-Za-z_]+):\s*(#.*)?$', linha)
+              if m_secao:
+                  atual = None
+              elif m_item:
+                  atual = {'_linha': n}
+                  itens.append(atual)
+                  atual[m_item.group(1)] = m_item.group(2)
+              elif m_chave and atual is not None:
+                  atual[m_chave.group(1)] = m_chave.group(2)
+              else:
+                  erros.append((n, 'formato não aceito (use o formato simples do exemplo, um campo por linha)'))
+          for it in itens:
+              n = it['_linha']
+              for k in ('id', 'statement', 'expired_at'):
+                  v = it.get(k, '')
+                  v = re.sub(r'\s+#.*$', '', v).strip().strip('"\'').strip()
+                  it[k] = v
+                  if v[:1] in '{[|>&*' and v:
+                      erros.append((n, 'campo %s em formato não aceito; escreva em uma linha, entre aspas' % k))
+              if not it['id']:
+                  erros.append((n, 'item sem id'))
+              if not it['statement']:
+                  erros.append((n, 'item %s sem statement (o motivo da exceção)' % (it['id'] or '?')))
+              if not it['expired_at']:
+                  erros.append((n, 'item %s sem expired_at (o prazo, AAAA-MM-DD): sem prazo a exceção seria eterna' % (it['id'] or '?')))
+              elif not re.fullmatch(r'\d{4}-\d{2}-\d{2}', it['expired_at']):
+                  erros.append((n, 'item %s com expired_at inválido (use AAAA-MM-DD)' % it['id']))
+              else:
+                  try:
+                      d = datetime.date.fromisoformat(it['expired_at'])
+                      if d < hoje:
+                          erros.append((n, 'item %s venceu em %s: atualize a dependência ou renove com motivo' % (it['id'], d)))
+                  except ValueError:
+                      erros.append((n, 'item %s com data inexistente em expired_at' % it['id']))
+          for n, msg in erros:
+              print('::error file=%s,line=%d::%s' % (arq, n, msg))
+          if erros:
+              sys.exit(1)
+          print('%d exceção(ões) de dependência com motivo e prazo válidos.' % len(itens))
+          PY
+
+      # Uma ferramenta só (Trivy) cobre as linguagens pelo arquivo de lock/manifesto.
+      # Este passo decide o que será auditado e REPROVA quando há dependências declaradas
+      # sem o arquivo de lock (o Trivy ficaria verde sem olhar nada).
+      #   Auditados direto, sem lock: go.mod, pom.xml, requirements.txt com versão fixa (==).
+      #   Precisam de lock: package.json, composer.json, Gemfile, Pipfile, pyproject.toml,
+      #     Cargo.toml, *.csproj, build.gradle(.kts).
+      #   Sem manifesto, ou manifesto sem dependências: passa com aviso.
+      - name: Detectar arquivos de dependência
+        id: detectar
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import fnmatch, json, os, re, sys
+          try:
+              import tomllib
+          except ImportError:
+              tomllib = None
+
+          IGNORAR = {'.git', 'node_modules', 'vendor', '.venv', 'venv', '__pycache__', 'dist', 'build', 'target', 'bin', 'obj'}
+          arquivos = {}
+          for raiz, dirs, nomes in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in IGNORAR]
+              arquivos[os.path.normpath(raiz)] = set(nomes)
+
+          # O que o Trivy audita (lock, ou manifesto que ele lê sozinho).
+          AUDITADOS = ['package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock',
+                       'composer.lock', 'requirements*.txt', 'poetry.lock', 'Pipfile.lock', 'uv.lock',
+                       'go.mod', 'Cargo.lock', 'packages.lock.json', 'packages.config', '*.deps.json',
+                       'Gemfile.lock', 'pom.xml', 'gradle.lockfile', 'buildscript-gradle.lockfile']
+
+          def casa(nome, padroes):
+              return any(fnmatch.fnmatch(nome, p) for p in padroes)
+
+          def achou(d, padroes, subir=True):
+              # Procura na pasta e nas de cima (um lock na raiz cobre os pacotes do monorepo).
+              while True:
+                  if any(casa(n, padroes) for n in arquivos.get(d, ())):
+                      return True
+                  if not subir or d == '.':
+                      return False
+                  d = os.path.dirname(d) or '.'
+
+          erros, avisos, sem_deps = [], [], []
+
+          def erro(caminho, msg):
+              erros.append((caminho, msg))
+
+          def ler(caminho):
+              with open(caminho, encoding='utf-8-sig') as f:
+                  return f.read()
+
+          def toml(caminho):
+              if tomllib is None:
+                  return None
+              with open(caminho, 'rb') as f:
+                  return tomllib.load(f)
+
+          def checa(caminho, d, nome):
+              try:
+                  if nome == 'package.json':
+                      j = json.loads(ler(caminho))
+                      tem = any(j.get(k) for k in ('dependencies', 'devDependencies', 'optionalDependencies'))
+                      if not tem: return sem_deps.append(caminho)
+                      if not achou(d, ['package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock']):
+                          erro(caminho, 'tem dependências, mas falta o arquivo de lock versionado. Rode "npm install --package-lock-only" (ou o equivalente do yarn/pnpm) e faça commit do lock.')
+                  elif nome == 'composer.json':
+                      j = json.loads(ler(caminho))
+                      deps = [k for s in ('require', 'require-dev') for k in (j.get(s) or {}) if k != 'php' and not k.startswith(('ext-', 'lib-'))]
+                      if not deps: return sem_deps.append(caminho)
+                      if not achou(d, ['composer.lock']):
+                          erro(caminho, 'tem dependências, mas falta o composer.lock. Rode "composer update --lock" (ou "composer install") e faça commit do lock.')
+                  elif nome == 'Gemfile':
+                      if not re.search(r'^\s*gem\s+[\'"]', ler(caminho), re.M): return sem_deps.append(caminho)
+                      if not achou(d, ['Gemfile.lock']):
+                          erro(caminho, 'tem gems, mas falta o Gemfile.lock. Rode "bundle lock" e faça commit do lock.')
+                  elif nome == 'Pipfile':
+                      t = toml(caminho)
+                      if t is not None and not (t.get('packages') or t.get('dev-packages')): return sem_deps.append(caminho)
+                      if not achou(d, ['Pipfile.lock']):
+                          erro(caminho, 'tem pacotes, mas falta o Pipfile.lock. Rode "pipenv lock" e faça commit do lock.')
+                  elif nome == 'pyproject.toml':
+                      t = toml(caminho)
+                      if t is not None:
+                          p = t.get('project') or {}
+                          po = (t.get('tool') or {}).get('poetry') or {}
+                          deps = list(p.get('dependencies') or []) + list(t.get('dependency-groups') or {}) \
+                              + [x for v in (p.get('optional-dependencies') or {}).values() for x in v] \
+                              + [k for k in (po.get('dependencies') or {}) if k != 'python'] \
+                              + [k for g in (po.get('group') or {}).values() for k in (g.get('dependencies') or {})]
+                          if not deps: return sem_deps.append(caminho)
+                      if not achou(d, ['poetry.lock', 'uv.lock', 'Pipfile.lock', 'requirements*.txt']):
+                          erro(caminho, 'tem dependências, mas falta o lock. Rode "uv lock" ou "poetry lock" (ou gere um requirements.txt com versões fixas) e faça commit.')
+                  elif nome == 'Cargo.toml':
+                      t = toml(caminho)
+                      if t is not None:
+                          ws = t.get('workspace') or {}
+                          deps = [k for s in ('dependencies', 'dev-dependencies', 'build-dependencies') for k in (t.get(s) or {})] + list(ws.get('dependencies') or {})
+                          if not deps: return sem_deps.append(caminho)
+                      if not achou(d, ['Cargo.lock']):
+                          erro(caminho, 'tem dependências, mas falta o Cargo.lock. Rode "cargo generate-lockfile" e faça commit do lock.')
+                  elif nome.endswith(('.csproj', '.fsproj', '.vbproj')):
+                      if '<PackageReference' not in ler(caminho): return sem_deps.append(caminho)
+                      if not achou(d, ['packages.lock.json', 'packages.config'], subir=False):
+                          erro(caminho, 'tem pacotes NuGet, mas falta o packages.lock.json. Ative <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile> no projeto, rode "dotnet restore" e faça commit do lock.')
+                  elif nome in ('build.gradle', 'build.gradle.kts'):
+                      if not re.search(r'^\s*(\w*[iI]mplementation|api|compile\w*|runtimeOnly|annotationProcessor|classpath|kapt)\b', ler(caminho), re.M):
+                          return sem_deps.append(caminho)
+                      if not achou(d, ['gradle.lockfile']):
+                          erro(caminho, 'tem dependências, mas falta o gradle.lockfile. Ative "dependencyLocking { lockAllConfigurations() }", rode "./gradlew dependencies --write-locks" e faça commit do lock.')
+                  elif fnmatch.fnmatch(nome, 'requirements*.txt'):
+                      # O Trivy só audita linha com versão fixa. Linha solta (requests>=2) fica sem auditoria.
+                      soltas = []
+                      for linha in ler(caminho).splitlines():
+                          s = re.sub(r'\s+#.*$', '', linha).strip()
+                          if not s or s.startswith(('#', '-')) or ' @ ' in s or s.startswith(('http', 'git+')):
+                              continue
+                          if not re.search(r'===?', s):
+                              soltas.append(s.split(';')[0].strip())
+                      if soltas:
+                          erro(caminho, 'linha(s) sem versão fixa (==) não são auditadas: %s. Fixe as versões (pip freeze / pip-compile).' % ', '.join(soltas[:5]))
+              except (ValueError, OSError) as e:
+                  erro(caminho, 'não consegui ler este arquivo (%s). Corrija o formato para a auditoria funcionar.' % type(e).__name__)
+
+          achados = []
+          for d in sorted(arquivos):
+              for nome in sorted(arquivos[d]):
+                  caminho = os.path.normpath(os.path.join(d, nome)).replace(os.sep, '/')
+                  if casa(nome, AUDITADOS):
+                      achados.append(caminho)
+                  checa(caminho, d, nome)
+
+          saida = os.environ.get('GITHUB_OUTPUT')
+          def escreve(k, v):
+              if saida:
+                  with open(saida, 'a') as f:
+                      f.write('%s=%s\n' % (k, v))
+
+          for c in sem_deps:
+              print('::notice file=%s::não declara dependências: nada a auditar neste arquivo.' % c)
+          for c, m in erros:
+              print('::error file=%s::%s' % (c, m))
+          if erros:
+              sys.exit(1)
+          if achados:
+              escreve('tem', 'true')
+              print('Arquivos que serão auditados:')
+              for c in achados: print(' ', c)
+          else:
+              escreve('tem', 'false')
+              print('::warning::Nenhum arquivo de dependência para auditar: auditoria de dependências PULADA (normal no kit vazio ou em projeto sem dependências; num projeto real com dependências, o passo acima já teria reprovado a falta do lock).')
+          PY
+
+      - name: Instalar Trivy
+        id: instalar
+        if: steps.detectar.outputs.tem == 'true'
+        run: |
+          set -euo pipefail
+          curl -fsSL -o trivy.tar.gz \
+            "https://github.com/aquasecurity/trivy/releases/download/v${VERSAO_TV}/trivy_${VERSAO_TV}_Linux-64bit.tar.gz"
+          echo "${SHA256_TV}  trivy.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf trivy.tar.gz -C "$RUNNER_TEMP/bin" trivy
+          rm trivy.tar.gz
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      # Reprova só em severidade ALTA ou CRÍTICA (o Trivy informa a gravidade de todas as
+      # linguagens, por isso foi a escolha). Média e baixa só aparecem no passo seguinte.
+      # --include-dev-deps: sem ele o Trivy ignora devDependencies (a flag vale para npm, yarn e
+      # gradle; confirmado na versão fixada). Limites (docs/security.md): só vê o que está no lock
+      # ou no manifesto lido; não alcança dependência instalada fora dele, imagem de contêiner nem
+      # sistema operacional; depende de baixar a base de vulnerabilidades; pnpm/pip/composer/etc.
+      # já incluem as dependências de desenvolvimento conforme o arquivo de lock.
+      # Vulnerabilidade sem correção publicada TAMBÉM reprova: se não há o que atualizar,
+      # registre a exceção em .trivyignore.yaml com motivo e prazo (expired_at).
+      # As variáveis TRIVY_* são apagadas: elas trocariam severidade, pastas e arquivo de exceção.
+      - name: Auditar dependências (alta e crítica reprovam)
+        if: steps.detectar.outputs.tem == 'true'
+        run: |
+          set -euo pipefail
+          for v in $(compgen -e | grep '^TRIVY_' || true); do unset "$v"; done
+          args=(fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --no-progress --include-dev-deps)
+          if [ -f .trivyignore.yaml ]; then
+            args+=(--ignorefile .trivyignore.yaml)
+          fi
+          trivy "${args[@]}" .
+
+      # Só informa (média e baixa): nunca reprova.
+      - name: Informar severidade média e baixa (não reprova)
+        if: ${{ !cancelled() && steps.instalar.conclusion == 'success' }}
+        run: |
+          for v in $(compgen -e | grep '^TRIVY_' || true); do unset "$v"; done
+          args=(fs --scanners vuln --severity MEDIUM,LOW --exit-code 0 --no-progress --include-dev-deps)
+          if [ -f .trivyignore.yaml ]; then
+            args+=(--ignorefile .trivyignore.yaml)
+          fi
+          trivy "${args[@]}" . || echo "::notice::Não foi possível listar média/baixa (informativo, não reprova)."
