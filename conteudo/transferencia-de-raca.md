@@ -3,38 +3,60 @@ titulo: Transferência de raça
 grupo: Personagens
 ordem: 3
 resumo: Troque a raça de um personagem
-frase: Troque a raça e a classe base de um personagem. O painel converte os itens e mostra o antes e o depois.
-busca: rt race transfer mudar raca trocar classe bellato cora accretia genero sexo
+frase: Troque a raça e a classe de um personagem. O painel converte os itens, mostra o antes e o depois, e deixa desfazer se foi engano.
+busca: rt race transfer mudar raca trocar classe bellato cora accretia genero sexo desfazer transferencia elemental anel amuleto talic online travada historico
 antigos: rt-race-transfer
+video: site/video/transferencia-de-raca.mp4
+capa: site/video/transferencia-de-raca.jpg
 ---
 
 ## Passos
 
-### Peça para o jogador sair do jogo
-Faça a troca com o personagem fora do jogo. Se ele estiver online, o servidor pode desfazer parte da mudança.
-
-### Abra a ferramenta
+### Abra a Transferência de Raça
 No menu do painel, abra Jogadores e clique em Transferência de Raça.
 
 Se não aparecer no menu, o módulo está desligado ou sua conta não tem permissão.
 
-### Busque o personagem
-Digite o nome completo ou o serial, clique em Buscar e depois em Selecionar.
+### Escolha o personagem
+Digite o nome, ou parte dele, e clique em Buscar. Se aparecer mais de um, clique no certo.
 
-### Escolha a nova raça e classe
-Preencha Nova Raça, Nova Classe Base e Tipo de Armadura. Depois clique em Gerar Pré-visualização.
+Ele precisa estar fora do jogo. Se estiver online, a transferência fica travada: peça para ele sair e o botão libera sozinho.
 
-O tipo de armadura pode ser diferente da classe.
+### Escolha a nova raça
+Clique na nova raça e na nova classe. Em Tipo de armadura, o padrão da classe já vem marcado. Se quiser, escolha outro.
 
-### Revise os itens
-Compare as colunas ANTES e DEPOIS. Clique em um item do DEPOIS para trocar o código, a quantidade ou os talics.
+Os itens do baú não mudam. Se o personagem estiver em uma guild, tire da guild antes.
 
-Anéis e amuletos marcados com estrela precisam que você escolha o elemental antes de confirmar.
+### Compare o antes e o depois
+Clique em Gerar pré-visualização. Nada muda no personagem ainda.
 
-### Confirme a troca
-Escreva o Motivo da Transferência, clique em Confirmar Transferência e depois em Confirmar.
+De um lado fica o ANTES e do outro o DEPOIS, com o boneco e a mochila. As cores mostram o que mudou.
 
-O personagem fica na classe base escolhida, sem as evoluções de classe, e vai para o HQ da nova raça. A mudança é permanente.
+Verde é item convertido. Amarelo, falta você escolher. Vermelho, não existe na raça nova. O resto não muda.
+
+Passe o mouse em um item para ver o que ele dá, com a porcentagem do elemental.
+
+### Resolva o que falta
+Na lista Falta escolher, clique em um item. As sugestões vêm da mais parecida para a menos. Se existe um igual, ele é o primeiro. Clique nele e em Salvar.
+
+Se preferir, clique em Lista com nomes. Nela, é só clicar em uma das sugestões.
+
+Quando o item não existe na raça nova, escolha outro ou clique em Deixar assim. Ele fica com o personagem, mas sem uso.
+
+### Troque um item ou uma talic
+Clique em qualquer item do DEPOIS. Para trocar o item, digite o nome ou o código e escolha na lista.
+
+Para trocar a talic, clique no espaço dela e escolha. Só aparecem as que servem na peça. No fim, clique em Salvar.
+
+### Escreva o motivo e confirme
+Quando não falta mais nada, o botão libera. Escreva o motivo, clique em Confirmar transferência e confirme mais uma vez.
+
+O personagem fica na classe escolhida, sem as evoluções de classe, e vai para o HQ da nova raça. Ele já pode entrar no jogo.
+
+### Desfaça se foi engano
+Em Últimas transferências fica tudo registrado: a data, quem fez e o motivo. Clique em Desfazer e confirme. O personagem volta para a raça de antes, com os mesmos itens.
+
+Só dá para desfazer enquanto ninguém entrou no jogo com ele depois da transferência.
 
 ### Deixe o jogador fazer sozinho
 Se o autoatendimento estiver disponível, abra Configurações, clique em Configurações Gerais e procure Race Transfer Self-Service. Ligue Ativar RT Self-Service, defina o Preço do Race Transfer e clique em Salvar RT Self-Service.
@@ -43,8 +65,8 @@ O jogador passa a usar o menu Race Transfer e paga pela troca. Se esse quadro n�
 
 ## Dúvidas comuns
 
+### O jogador já saiu e continua travado. E agora?
+O servidor leva alguns minutos para liberar a conta. O painel mostra quanto falta e libera o botão sozinho.
+
 ### O painel diz que o personagem já é desta raça e desta classe. E agora?
 Não há o que transferir. Escolha outra raça ou outra classe.
-
-### Apareceu um aviso de que o personagem ainda está no jogo. A troca foi feita?
-Sim, foi gravada, mas pode ser sobrescrita. Tire o jogador do jogo, confira o personagem e refaça se for preciso.
