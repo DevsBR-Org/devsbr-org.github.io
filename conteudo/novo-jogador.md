@@ -6,6 +6,8 @@ resumo: Presente para quem está começando
 frase: Dê um presente para quem está começando no servidor. Você monta uma campanha, escolhe quem pode participar e o jogador resgata no painel.
 busca: newplayer new player iniciante novato kit inicial boas vindas presente campanha
 antigos: newplayer
+video: site/video/novo-jogador.mp4
+capa: site/video/novo-jogador.jpg
 ---
 
 ## Passos
@@ -16,20 +18,22 @@ No menu do painel, clique em Novo Jogador e depois em Nova campanha. Se não apa
 As campanhas já criadas ficam nesta mesma tela, marcadas como Ativa ou Inativa.
 
 ### Dê um nome e diga quem pode
-Dê um nome para a campanha. Em Quem pode resgatar?, ligue só o que quiser exigir, como Level mínimo ou Tempo de jogo, que é contado em minutos.
+Dê um nome para a campanha e deixe Campanha ativa ligada. Em Quem pode resgatar?, ligue só o que quiser exigir, como Level mínimo ou Tempo de jogo, que é contado em minutos.
 
 Com tudo desligado, qualquer personagem resgata.
 
 ### Coloque uma arma
-Escolha uma arma. As outras do mesmo nível entram sozinhas, e o jogador fica com a que quiser.
+Digite o nome de uma arma e clique nela. As outras do mesmo nível entram sozinhas, e o jogador fica com a que quiser.
 
-Não quer dar alguma delas? Clique nela para tirar.
+Não quer dar alguma delas? Clique nela para tirar. Se quiser, coloque talics. Elas valem para todas as armas.
 
 ### Coloque uma peça da armadura
 Escolha um capacete, uma bota ou qualquer outra peça. O sistema monta o resto do set, nas três classes e nas três raças.
 
 ### Escolha os acessórios
-Clique em Adicionar anel e em Adicionar amuleto quantas vezes quiser. Cada jogador vê só os da raça dele e escolhe um anel e um amuleto.
+Clique em Adicionar anel e escolha. Depois, faça o mesmo com o amuleto. Coloque um de cada raça: o item cai sozinho na raça certa.
+
+Cada jogador vê só os da raça dele e escolhe um anel e um amuleto.
 
 ### Dê algo a mais
 Clique no que quiser dar, como Cash, Premium, Dalant ou poção, e coloque a quantidade.
@@ -37,12 +41,14 @@ Clique no que quiser dar, como Cash, Premium, Dalant ou poção, e coloque a qua
 Cash e pontos vão para todas as raças. Item vai só para as raças que podem usar.
 
 ### Confira e salve
-Deixe Campanha ativa ligada e clique em Salvar campanha.
+Confira o que o jogador vai receber. Para trocar alguma coisa, clique em Mudar. Se estiver tudo certo, clique em Salvar campanha.
+
+Ela aparece na lista como Ativa. Para mudar depois, clique em Editar.
 
 O menu Novo Jogador só aparece para o jogador quando existe uma campanha ativa.
 
 ### O jogador resgata
-Ele abre Novo Jogador, escolhe o personagem em Selecione um Personagem e clica no botão do prêmio, como Resgatar Arma ou Resgatar Conjunto.
+Ele abre Novo Jogador, escolhe o personagem em Selecione um Personagem e clica no botão do prêmio, como Resgatar Arma ou Resgatar Conjunto. A arma, ele escolhe antes de resgatar.
 
 Em Progresso das Metas, ele vê o que ainda falta. Para receber Dalant ou Gold, o personagem precisa estar fora do jogo.
 
