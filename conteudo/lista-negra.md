@@ -5,6 +5,8 @@ ordem: 5
 resumo: Quem usou o item e pediu o dinheiro de volta
 frase: Bloqueie quem compra, usa o item e pede o dinheiro de volta, e tenha as provas prontas para responder à contestação.
 busca: reembolso estorno chargeback banido banidos golpe golpista contestação contestou devolução pix med fraude calote cpf bloqueado dossiê provas blacklist
+video: site/video/lista-negra.mp4
+capa: site/video/lista-negra.jpg
 ---
 
 ## Passos
