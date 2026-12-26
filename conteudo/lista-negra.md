@@ -12,9 +12,11 @@ capa: site/video/lista-negra.jpg
 ## Passos
 
 ### Entenda quem entra na lista
-Entra na lista o jogador que comprou e teve o pagamento estornado: devolução do Pix, contestação no cartão ou no Mercado Pago, ou reembolso.
+Entra na lista o jogador que comprou e pediu o dinheiro de volta sem falar com você: no banco dele, no Mercado Pago ou no cartão.
 
 O CPF dele deixa de comprar em todos os servidores que usam o GameCP, e as contas ligadas a ele são banidas no seu servidor.
+
+Devolução combinada não conta. Se ele falou com você e você devolveu, nada acontece com ele.
 
 ### Configure o aviso de contestação
 No menu do painel, abra Configurações e clique em Configurações Gerais. No quadro Avisos de contestação, preencha Webhook do Discord e E-mails que recebem o aviso.
@@ -26,14 +28,20 @@ Clique em Salvar avisos e depois em Enviar teste, para ver se a mensagem chega.
 ### Veja o que acontece sozinho
 Nos pagamentos por Sicredi e Mercado Pago feitos pelo DevsBR Payment, o GameCP percebe a contestação e o estorno e avisa você.
 
-Quando a contestação é aberta, o dossiê de provas já é gerado. O jogador entra na lista quando o estorno é confirmado.
+Se foi contestação, o jogador entra na lista e o dossiê de provas já é gerado.
+
+Se foi você que devolveu pelo banco, o pedido mostra Devolução combinada e o jogador não é banido.
+
+Às vezes o banco não diz quem pediu a devolução. Aí ninguém é banido, e o pedido pergunta: Foi você que devolveu? Clique em Sim, eu devolvi ou em Não, foi golpe.
 
 ### Marque o estorno no pedido
-Se você recebeu a contestação por outro meio de pagamento, abra Loja, clique em Pedidos e entre no pedido com o botão Ver detalhes.
+Se você recebeu uma contestação e o GameCP não percebeu, abra Loja, clique em Pedidos e entre no pedido com o botão Ver detalhes.
 
 No quadro Antifraude, clique em Recebeu contestação? Marcar estorno. Em O que aconteceu?, escolha o motivo e clique em Marcar estorno.
 
-Confira bem o pedido antes. O efeito é o mesmo em qualquer motivo, até num reembolso combinado com o jogador, e desmarcar depois não tira o CPF da lista.
+O motivo Devolução combinada com o jogador (não bane) só marca o pedido. Os outros motivos põem o CPF na lista e banem as contas.
+
+Confira bem o pedido antes, porque desmarcar depois não tira o CPF da lista.
 
 ### Consulte a Lista Negra
 Abra Jogadores e clique em Lista Negra. Cada linha mostra o CPF com uma parte escondida, as contas, o motivo, a origem e a data.
@@ -69,7 +77,10 @@ Depende da proteção do seu servidor. Quando ela registra o computador (HWID), 
 Não. Ele junta as provas para você responder, mas quem decide é o banco ou o meio de pagamento.
 
 ### A contestação foi aberta. O jogador já está na lista?
-Ainda não. Primeiro você recebe o aviso e responde com o dossiê. Ele entra na lista se o dinheiro for devolvido.
+Sim. Ele entra assim que o GameCP percebe a contestação, mesmo antes de o dinheiro voltar. Você recebe o aviso e responde com o dossiê.
+
+### O jogador comprou errado. Posso devolver sem ele ser banido?
+Pode. Devolva o valor no site do banco ou do meio de pagamento onde você recebeu. Se o pedido perguntar Foi você que devolveu?, clique em Sim, eu devolvi.
 
 ### Os jogadores conseguem ver a lista?
 A DevsBR mantém uma página pública chamada Banidos. Nela, o CPF e o e-mail aparecem com uma parte escondida.
