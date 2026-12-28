@@ -52,3 +52,8 @@ Clique em Editar na sua linha, preencha Nova senha e Confirmar nova senha e salv
 
 ### Como sei o que cada um fez?
 No Dashboard, em Últimas Ações, filtre por Admin.
+
+### Consigo entrar com o DevsBR Sync fechado?
+Sim. O administrador entra com a mesma senha e o mesmo código de 6 dígitos.
+
+As telas Administradores, Autenticação 2FA e DevsBR Sync abrem normalmente. As que dependem do jogo mostram um aviso e o botão Tentar de novo.

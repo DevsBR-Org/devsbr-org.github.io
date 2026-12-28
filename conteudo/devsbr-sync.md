@@ -47,6 +47,11 @@ Só o Admin vê essa tela.
 ### Posso fechar o programa?
 Pode fechar a janela: ele continua funcionando perto do relógio do Windows. O que não pode é parar o servidor ou desligar o computador.
 
+### O DevsBR Sync parou. Quem consegue entrar no painel?
+O administrador entra normalmente, com a senha e o código de 6 dígitos. O jogador só entra quando a conexão voltar.
+
+Em alguns servidores, um aviso aparece no lugar do login enquanto não há conexão. Se você é administrador, clique em Sou administrador, embaixo do aviso.
+
 ### Quanto tempo a conta leva para liberar depois que o jogador sai do jogo?
 Cerca de 1 minuto, com o DevsBR Sync ligado e na versão 2.0.37 ou mais nova. Se o painel não conseguir confirmar a saída, a espera é de até 12 minutos.
 

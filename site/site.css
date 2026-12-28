@@ -2,7 +2,7 @@
 :root{--p:#0b2a33;--v:#5e9e00;--l:#9bf53a;--bg:#fff;--t:#0b2a33;--s:#48626a;--li:#d7e1e3;--c:#eff5f1;--foco:#5e9e00;--k:#3f6d00;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
-body{margin:0;font:16px/1.6 Onest,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t);overflow-x:clip}
+body{margin:0;font:16px/1.6 Onest,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t);overflow-x:clip;overflow-wrap:anywhere}
 h1,h2,h3,p,ul,ol{margin:0}
 h1,h2,h3{line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 ul,ol{padding:0;list-style:none}

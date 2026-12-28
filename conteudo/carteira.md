@@ -43,7 +43,7 @@ O motivo aparece no extrato do jogador. Para dar presente ou bônus, use um cupo
 ### Veja o lado do jogador
 O jogador clica em Carteira no menu. Ali ele vê o saldo, o extrato e o botão Sacar.
 
-O botão Recarregar aparece quando a recarga está ligada no seu servidor.
+O botão Recarregar aparece quando a recarga está ligada no seu servidor. Antes de pagar, o jogador marca que aceita os [termos da compra](termos-da-compra.html).
 
 ### Entenda o pedido de saque
 O jogador clica em Sacar, informa o valor, escolhe em Receber por, preenche os dados e clica em Pedir saque.

@@ -26,7 +26,7 @@ Ele abre Marketplace e clica em Personagens. Ali vê classe, raça, nível e pre
 O nome de quem vende nunca aparece para o comprador.
 
 ### O comprador paga
-Ele clica em Comprar personagem, preenche os dados, escolhe a forma de pagamento e clica em Reservar e pagar.
+Ele clica em Comprar personagem, preenche os dados e escolhe a forma de pagamento. Depois marca que aceita os [termos da compra](termos-da-compra.html) e clica em Reservar e pagar.
 
 A conta dele precisa ter uma vaga, pois cada conta tem até 3 personagens. Se o carrinho da loja tiver produtos, ele precisa finalizar ou esvaziar antes.
 

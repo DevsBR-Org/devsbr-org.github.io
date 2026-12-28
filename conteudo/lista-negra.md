@@ -55,7 +55,7 @@ Na Lista Negra, clique em Dossiê na linha do jogador. O botão aparece só nos 
 
 Também dá para abrir pelo pedido, em Ver dossiê de provas. Se ele ainda não existir, o botão é Gerar dossiê de provas.
 
-O dossiê reúne a compra, o aceite dos termos, os IPs, a linha do tempo e os logins no jogo, quando o servidor tem esse registro.
+O dossiê reúne a compra, o aceite dos termos, os IPs, a linha do tempo e os logins no jogo, quando o servidor tem esse registro. O aceite mostra a frase que o jogador marcou nos [termos da compra](termos-da-compra.html).
 
 ### Salve em PDF e responda à contestação
 Com o dossiê aberto, clique em Salvar em PDF. Na janela de impressão do navegador, escolha Salvar como PDF.

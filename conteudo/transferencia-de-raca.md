@@ -61,7 +61,9 @@ Só dá para desfazer enquanto ninguém entrou no jogo com ele depois da transfe
 ### Deixe o jogador fazer sozinho
 Se o autoatendimento estiver disponível, abra Configurações, clique em Configurações Gerais e procure Race Transfer Self-Service. Ligue Ativar RT Self-Service, defina o Preço do Race Transfer e clique em Salvar RT Self-Service.
 
-O jogador passa a usar o menu Race Transfer e paga pela troca. Se esse quadro não aparecer, o módulo está desligado.
+O jogador passa a usar o menu Race Transfer e paga pela troca. Antes de pagar, ele marca que aceita os [termos da compra](termos-da-compra.html).
+
+Se esse quadro não aparecer nas Configurações Gerais, o módulo está desligado.
 
 ## Dúvidas comuns
 

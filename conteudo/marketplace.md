@@ -31,7 +31,7 @@ Ele abre Marketplace e clica em Itens. Pode buscar pelo nome, filtrar e escolher
 O nome de quem vende nunca aparece para o comprador. O preço é fixo.
 
 ### O comprador paga
-Ele clica em Comprar, escolhe o personagem que vai receber, a forma de pagamento e clica em Reservar e pagar.
+Ele clica em Comprar, escolhe o personagem que vai receber e a forma de pagamento. Depois marca que aceita os [termos da compra](termos-da-compra.html) e clica em Reservar e pagar.
 
 O item fica reservado enquanto o pagamento está aberto. Se não for pago, volta para a venda.
 

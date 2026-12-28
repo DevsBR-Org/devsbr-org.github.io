@@ -35,10 +35,15 @@ Abra Loja e clique em Pagamentos. Na tela Formas de pagamento, clique em Configu
 
 Se Pagamentos não aparecer no menu, fale com o suporte da DevsBR.
 
+### Saiba o que o jogador aceita
+Antes de pagar, o jogador marca uma caixinha com os termos do seu servidor. O link Ler os termos abre o texto completo na própria tela.
+
+Se ele não marcar, a compra não segue. Você não precisa configurar nada. Veja mais em [Termos da compra](termos-da-compra.html).
+
 ### Acompanhe os pedidos
 Abra Loja e clique em Pedidos. Você pode buscar pelo número do pedido, login ou personagem e filtrar por Status.
 
-Clique no botão Ver detalhes para ver os itens, o pagamento e o histórico do pedido.
+Clique no botão Ver detalhes para ver os itens, o pagamento e o histórico do pedido. No quadro Cliente, em Aceite dos termos, fica a frase que o jogador aceitou, com data e hora.
 
 ### Resolva um pedido parado
 Dentro do pedido, use Conferir no jogo para ver o que chegou. Se a entrega não saiu, clique em Reenviar.
