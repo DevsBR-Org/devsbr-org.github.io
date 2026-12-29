@@ -2,53 +2,70 @@
 titulo: Missões
 grupo: Recompensas
 ordem: 5
-resumo: Crie tarefas com recompensa
-frase: Crie missões com prêmios que o jogador resgata no painel. Você escolhe os itens, o nível e o tempo de espera.
-busca: quest quests missao tarefa diaria semanal premio recompensa
+resumo: Itens de quest que o jogador resgata e leva ao NPC
+frase: O jogador resgata um item de quest no painel, leva ao NPC no jogo e, depois do tempo, resgata de novo. Você escolhe os itens, o nível e o tempo.
+busca: quest quests missao tarefa diaria semanal premio recompensa npc item resgatar cooldown espera nivel vitrine
 antigos: quests
+video: site/video/missoes.mp4
+capa: site/video/missoes.jpg
 ---
 
 ## Passos
 
 ### Abra as Missões
-No menu do painel, clique em Missões. Se não aparecer no menu, o módulo está desligado ou sua conta não tem permissão.
+No menu do painel, clique em Missões. Cada cartão é uma missão, com os itens, o tempo, o nível e quem resgata.
 
-Em Selecionar Quest, escolha Nova Quest... para criar, ou uma da lista para editar.
+Se não aparecer no menu, o módulo está desligado ou sua conta não tem permissão.
 
-### Dê um título
-Preencha o Título e deixe Ativa marcada.
+### Escolha os itens
+Clique em Nova missão. Escreva o Título, que é o nome que o jogador vê, e deixe a Situação em Ativa.
 
-Em Escopo, escolha Por Conta ou Por Personagem. Isso define se a espera vale para a conta inteira ou para cada personagem.
+Em Itens da missão, digite o código ou o nome do item e escolha na lista. É o que o jogador recebe para levar ao NPC no jogo.
 
-### Defina a espera
-Em Cooldown, coloque um número maior que zero e escolha a Unidade: Segundos, Minutos, Horas ou Dias.
+Coloque a quantidade em Qtd. Em Tempo, deixe 0 para valer o tempo normal do item. Se o item aceitar talic, escolha a talic e clique no + para adicionar.
 
-É o tempo até a missão poder ser resgatada de novo.
+Para pôr outro item, clique em Adicionar item. No fim, clique em Próximo passo.
 
-### Escolha o nível
-Em Modo Level, Auto (do item) usa o nível pedido pelos itens do prêmio. Manual deixa você informar o mínimo e o máximo.
+### Defina quem resgata e quando
+Em Quem resgata, escolha Por conta ou Por personagem. Por conta, um resgate vale para a conta toda. Por personagem, cada um resgata o seu.
 
-### Coloque os prêmios
-No quadro Itens de Recompensa, clique em Adicionar Item de Recompensa e preencha Código Item, Talics, Qtd e Tempo. A missão precisa de pelo menos um item.
+Em Abre de novo a cada, coloque o tempo e escolha dias, horas, minutos ou segundos.
 
-Esses itens são o que o jogador recebe ao resgatar.
+Em Nível, o Automático usa o nível que o próprio item pede. Com vários itens, vale o maior. No Manual, você escreve o mínimo e o máximo.
 
-### Salve a missão
-Clique em Salvar Quest.
+### Confira e salve
+O último passo mostra o resumo e o que o jogador recebe. Se estiver certo, clique em Salvar missão.
 
-Ela passa a aparecer na Lista de Quests e, se estiver ativa, na tela do jogador.
+Se a missão estiver Ativa, ela já aparece para o jogador.
 
-### O jogador resgata
-Ele abre Quests, escolhe o personagem e clica em Resgatar Quest.
+### Edite quando quiser
+No cartão, clique em Editar. Você pode ir direto ao passo que quer mudar e salvar dali mesmo.
 
-Para resgatar, ele precisa estar desconectado do jogo. A conta libera cerca de 1 minuto depois da saída e, em alguns casos, em até 12 minutos.
+Editar não zera a espera de quem já resgatou. Se você mudar o tempo, o novo vale também para quem já está esperando.
 
-Se a missão tiver Cooldown, o botão mostra o tempo que falta para resgatar de novo.
+### Desligue ou exclua
+Para tirar do ar, abra a missão, mude a Situação para Inativa e salve. Ela some para o jogador e continua guardada no painel.
+
+A lixeira exclui de vez, junto com o histórico de resgates. O painel pede para confirmar, porque não dá para desfazer.
+
+### Como o jogador resgata
+Ele abre Missões, escolhe o personagem e clica em Resgatar. O item vai para esse personagem, e ele leva ao NPC no jogo.
+
+Depois, o cartão mostra quanto tempo falta para resgatar de novo.
 
 ## Dúvidas comuns
 
 ### Por que o jogador não consegue resgatar?
-Ele pode estar conectado ao jogo, ainda dentro do tempo de espera ou com um personagem fora do nível pedido.
+O próprio cartão mostra o motivo: ainda está no tempo de espera, o personagem está fora do nível ou a conta está no jogo.
 
-### O que acontece se eu excluir uma missão?
-Ela some, junto com o registro de quem já resgatou. Para apenas tirar do ar, desmarque Ativa e salve.
+### O jogador precisa sair do jogo?
+Sim. A conta libera cerca de 1 minuto depois da saída e, em alguns casos, em até 12 minutos.
+
+### Se eu desligar e ligar de novo, a espera zera?
+Não. Quem já resgatou continua esperando o tempo que falta.
+
+### As missões que eu já tinha continuam valendo?
+Sim. Elas aparecem nos cartões e você pode editar normalmente.
+
+### Apareceu "Esta missão está com um problema no cadastro". O que faço?
+Abra a missão no painel e confira os itens. Algum deles pode não existir mais no servidor. Troque o item e salve. Se continuar, fale com a DevsBR.
